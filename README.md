@@ -65,7 +65,9 @@ the panel's client certificate), and a user's subscription spans the servers the
 
 `vpn` drives the panel as config-as-code. It reads the panel URL and sudo-admin
 credentials from the environment - never from files - then applies the declared
-state in `vpn.yaml`:
+state in `vpn.yaml`. The tracked file declares services only: a real user roster is
+personal data, so keep it in a gitignored `vpn.local.yaml` (same schema) and apply
+that instead.
 
 ```
 export VPN_PANEL_URL=http://<host>:8000
@@ -98,7 +100,8 @@ make image                         # build the small non-root container
 - `internal/panel/` - typed Marzneshin REST client shared by the binaries.
 - `internal/ledger/` - the bot's durable, atomically-written exactly-once delivery ledger.
 - `ansible/` - host + node provisioning and node core-config templates.
-- `vpn.yaml` - declared panel state applied by `vpn apply`.
+- `vpn.yaml` - declared panel state applied by `vpn apply` (services; the real user
+  roster stays in a gitignored `vpn.local.yaml`).
 - `versions.yml` - pinned upstream image tags.
 
 ## Security

@@ -17,3 +17,6 @@ ansible/.secrets/
 # Bot delivery state + fetched artefacts
 /state/
 /configs/
+
+# The real user roster is personal data - keep it local, never commit it
+/vpn.local.yaml

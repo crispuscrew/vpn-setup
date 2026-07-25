@@ -27,6 +27,17 @@ services:
   - name: USA
     nodes: ["USA"]
 
-# Real users are provisioned by the bot's admin /add, not declared here. Add an
-# entry only to manage a user as code (reconcile is additive - it never prunes).
+# Users are personal data - who has access, and through which country they exit - so
+# the real roster is deliberately NOT tracked here. Keep it in `vpn.local.yaml` (same
+# schema, gitignored) and apply that instead:
+#
+#   vpn apply -f vpn.local.yaml
+#
+#   users:
+#     - username: alice
+#       services: ["Estonia", "USA"]
+#       expire_strategy: never
+#
+# Reconcile is additive - it creates or updates what is declared and prunes nothing -
+# so the panel stays the runtime source of truth for who exists.
 users: []

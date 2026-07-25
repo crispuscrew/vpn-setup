@@ -94,6 +94,10 @@ Dedicated nodes keep 443.
 files, then reconciles the declared state in `vpn.yaml` (a service grouping every
 discovered inbound, plus any declared users). Reconcile is idempotent and additive.
 
+The tracked `vpn.yaml` declares services only. A real user roster names people and
+the country they exit through, so keep it in `vpn.local.yaml` - same schema,
+gitignored - and pass that to `apply` instead.
+
 ```
 export VPN_PANEL_URL=http://<panel-ip>:8000
 export VPN_PANEL_USERNAME=admin
