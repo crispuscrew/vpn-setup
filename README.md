@@ -1,10 +1,10 @@
 # vpn-setup
 
-> **Status: early, pre-release.** Single-server direct access works end to end -
-> Ansible stands up the panel plus one node serving VLESS-Reality, and the `vpn`
-> CLI reconciles the panel as config-as-code. More protocols and the Telegram bot
-> are in progress; interfaces may change until the first tagged release. This repo
-> is the intended single source of truth for VPN deployment across sibling projects.
+> **Status: pre-1.0, deployed.** Ansible stands up the panel plus one or more
+> nodes, the `vpn` CLI reconciles the panel as config-as-code, and the Telegram bot
+> delivers subscriptions and AmneziaWG configs to real users. Multi-hop is still a
+> planned later layer and interfaces may change before 1.0. This repo is the
+> intended single source of truth for VPN deployment across sibling projects.
 
 Automated, multi-protocol VPN deployment built on **[Marzneshin](https://github.com/marzneshin/marzneshin)**.
 It stands up a Marzneshin panel plus one or more `marznode` nodes - which bundle
@@ -110,4 +110,8 @@ subscription to an authorized recipient.
 
 ## License
 
-TBD.
+Apache License 2.0 - see [LICENSE](LICENSE). Copyright 2026 Gabzetdinov Ruslan.
+
+The upstream Marzneshin panel and `marznode` are consumed as pinned container
+images over their public gRPC and REST interfaces; they carry their own licenses
+and no upstream code is vendored here.
