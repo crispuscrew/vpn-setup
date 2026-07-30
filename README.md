@@ -8,10 +8,16 @@
 
 Automated, multi-protocol VPN deployment built on **[Marzneshin](https://github.com/marzneshin/marzneshin)**.
 It stands up a Marzneshin panel plus one or more `marznode` nodes - which bundle
-Xray, Hysteria2, and sing-box - to serve **VLESS+Reality, VMess, Trojan,
-Hysteria2, TUIC, and ShadowTLS** from one place, and delivers each user's
-**subscription URL + QR** over a Telegram bot. Direct access today; multi-hop is a
-planned later layer.
+Xray, Hysteria2, and sing-box - to serve **VLESS+Reality, Hysteria2, TUIC, and
+Trojan** from one place, and delivers each user's **subscription URL + QR** over a
+Telegram bot. Direct access today; multi-hop is a planned later layer.
+
+Two more protocols are optional. **Shadowsocks** ships behind `shadowsocks_enabled`
+and is off by default; **AmneziaWG** is provisioned per host with `awg_enabled` and
+delivered as a per-device config, because obfuscated WireGuard cannot ride a
+Marzneshin subscription. VMess and ShadowTLS are deliberately **not** served - see
+[docs/DEPLOY.md](docs/DEPLOY.md) for why, along with ports, flags, and the TLS story
+for each protocol.
 
 ## How it fits together
 

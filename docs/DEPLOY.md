@@ -170,6 +170,21 @@ fastest.
 After enabling a new protocol on nodes, run `vpn apply` once so the services include
 the newly discovered inbounds (the `all` and per-location services pick them up).
 
+**VMess and ShadowTLS are not served,** each for its own reason.
+
+VMess is superseded by VLESS+Reality: it carries no obfuscation of its own, its
+handshake is DPI-fingerprintable, and it is actively blocked in the target region. An
+extra inbound and open port buy nothing that Reality does not already do better.
+
+ShadowTLS cannot be delivered correctly at the pinned versions. `marznode` v0.5.7 does
+accept a `shadowtls` inbound, but the panel's link generator (`v2share` 0.1.0b31, which
+Marzneshin v0.7.4 pins) emits it into the sing-box format only - and emits it as a
+standalone outbound, with no `detour` to an inner Shadowsocks outbound. In sing-box
+ShadowTLS is a transport, not a transport plus a carrier, so that outbound completes a
+TLS handshake and then moves no traffic. The result would be a dead entry for sing-box
+clients and an invisible one everywhere else. Revisit only if a later `v2share` learns
+to emit the paired outbound.
+
 ## 6. Run the delivery bot
 
 Create a bot with @BotFather for the token, and get your numeric Telegram id (for
